@@ -251,7 +251,7 @@
 .home-login-panel {
   position: absolute;
 
-  top: 425px;
+  top: 415px;
   right: 6%;
 
   transform: translateY(-50%);
@@ -318,8 +318,8 @@
   bottom: -100px;
   right: -80px;
 
-  width: 220px;
-  height: 220px;
+  width: 240px;
+  height: 230px;
 
   background: rgba(233, 154, 50, 0.18);
 
