@@ -7,6 +7,7 @@ import PlaceDetails from "./pages/PlaceDetails";
 import SoloWomen from "./pages/SoloWomen";
 import Artisans from "./pages/Artisans";
 import ArtisanDetails from "./pages/ArtisanDetails";
+import ArtisanStudio from "./pages/ArtisanStudio";
 import AIGuide from "./pages/AIGuide";
 import About from "./pages/About";
 
@@ -45,6 +46,8 @@ function App() {
           path="/artisan/:id"
           element={<ArtisanDetails />}
         />
+
+        <Route path="/artisan-studio" element={<ArtisanStudio />} />
 
         <Route
           path="/ai-guide"
