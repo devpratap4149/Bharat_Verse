@@ -17,6 +17,7 @@ export default function Navbar() {
         <Link to="/explore">Explore</Link>
         
         <Link to="/artisans">Artisans</Link>
+        <Link to="/artisan-studio">Artisan Studio</Link>
         <Link to="/ai-guide">AI Guide</Link>
         <Link to="/solo-women">
           Safe Yatra
