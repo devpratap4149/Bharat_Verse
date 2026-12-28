@@ -11,6 +11,10 @@ import ArtisanStudio from "./pages/ArtisanStudio";
 import AIGuide from "./pages/AIGuide";
 import About from "./pages/About";
 
+import ProtectedRoute from "./components/ProtectedRoute";
+
+
+
 import Signup from "./pages/Signup";
 import Favorites from "./pages/Favorites";
 
@@ -47,7 +51,16 @@ function App() {
           element={<ArtisanDetails />}
         />
 
-        <Route path="/artisan-studio" element={<ArtisanStudio />} />
+        {/* <Route path="/artisan-studio" element={<ArtisanStudio />} /> */}
+
+        <Route
+          path="/artisan-studio"
+          element={
+            <ProtectedRoute>
+              <ArtisanStudio />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/ai-guide"
@@ -59,10 +72,10 @@ function App() {
           element={<About />}
         />
 
-        {/* <Route
+        <Route
           path="/login"
-          element={<Login />}
-        /> */}
+          element={<Home />}
+        />
 
         <Route
           path="/signup"

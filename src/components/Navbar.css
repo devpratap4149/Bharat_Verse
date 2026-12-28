@@ -52,3 +52,39 @@
 .navbar-links a:hover {
   color: #e99a32;
 }
+
+
+
+
+/* Authentication controls */
+
+.navbar-user {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e99a32;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.navbar-signup {
+  color: #e99a32 !important;
+}
+
+.navbar-logout {
+  padding: 8px 14px;
+  border: 1px solid rgba(233, 154, 50, 0.6);
+  border-radius: 7px;
+  background: transparent;
+  color: #e99a32;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.navbar-logout:hover {
+  background: #e99a32;
+  color: #111;
+}

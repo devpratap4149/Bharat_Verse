@@ -295,3 +295,66 @@
     font-size: 32px;
   }
 }
+
+
+
+
+
+
+/* =================================
+   SELECT FIELD
+================================= */
+
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+  background: #0d0d0d;
+  color: white;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
+
+.form-group select:focus {
+  border-color: rgba(233, 154, 50, 0.7);
+  box-shadow: 0 0 0 3px rgba(233, 154, 50, 0.08);
+}
+
+.form-group select option {
+  background: #0d0d0d;
+  color: white;
+}
+
+/* =================================
+   AUTH FEEDBACK
+================================= */
+
+.auth-message {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.auth-error {
+  color: #ff9999;
+  background: rgba(255, 70, 70, 0.1);
+  border: 1px solid rgba(255, 70, 70, 0.25);
+}
+
+.auth-success {
+  color: #9de0ad;
+  background: rgba(60, 180, 90, 0.1);
+  border: 1px solid rgba(60, 180, 90, 0.25);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
