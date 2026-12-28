@@ -1,0 +1,4 @@
+adaption==0.21.0
+fastapi==0.169.1
+python-dotenv==1.2.5
+uvicorn==0.58.0
