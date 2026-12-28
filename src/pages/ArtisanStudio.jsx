@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { generateArtisanListing, isApiConfigured, transcribeArtisanAudio } from "../services/api";
+// import { generateArtisanListing, isApiConfigured, transcribeArtisanAudio } from "../services/api";.
+import { generateArtisanListing, isApiConfigured } from "../services/api";
 import "./ArtisanStudio.css";
 
 const STORAGE_KEY = "bharatverse-artisan-studio-draft";
@@ -30,15 +31,27 @@ export default function ArtisanStudio() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [recording, setRecording] = useState(false);
-  const recorderRef = useRef(null);
-  const chunksRef = useRef([]);
+  // const recorderRef = useRef(null);
+  // const chunksRef = useRef([]);
+
+  const recognitionRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(form));
   }, [form]);
 
-  useEffect(() => () => {
-    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+  // useEffect(() => () => {
+  //   if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+  // }, []);
+
+  useEffect(() => {
+  return () => {
+    if (recognitionRef.current) {
+      recognitionRef.current.onend = null;
+      recognitionRef.current.stop();
+      recognitionRef.current = null;
+    }
+  };
   }, []);
 
   const update = (event) => {
@@ -75,55 +88,167 @@ export default function ArtisanStudio() {
     }
   };
 
-  const toggleRecording = async () => {
-    if (recording && recorderRef.current) {
-      recorderRef.current.stop();
-      setRecording(false);
-      return;
+  // const toggleRecording = async () => {
+  //   if (recording && recorderRef.current) {
+  //     recorderRef.current.stop();
+  //     setRecording(false);
+  //     return;
+  //   }
+
+  //   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+  //     setStatus("Audio recording is not supported in this browser. You can type the story instead.");
+  //     return;
+  //   }
+
+  //   try {
+  //     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  //     const recorder = new MediaRecorder(stream);
+  //     recorderRef.current = recorder;
+  //     chunksRef.current = [];
+  //     recorder.ondataavailable = (event) => {
+  //       if (event.data.size) chunksRef.current.push(event.data);
+  //     };
+  //     recorder.onstop = async () => {
+  //       stream.getTracks().forEach((track) => track.stop());
+  //       const audio = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+  //       setBusy(true);
+  //       try {
+  //         const result = await transcribeArtisanAudio(audio, form.language);
+  //         const transcript = result.transcript || result.text || "";
+  //         if (transcript) {
+  //           setForm((current) => ({
+  //             ...current,
+  //             story: current.story ? current.story + "\n" + transcript : transcript,
+  //           }));
+  //           setStatus("Voice story transcribed. Please check the transcript for mistakes.");
+  //         } else {
+  //           setStatus("The transcription service returned no text.");
+  //         }
+  //       } catch (error) {
+  //         setStatus(error.message);
+  //       } finally {
+  //         setBusy(false);
+  //       }
+  //     };
+  //     recorder.start();
+  //     setRecording(true);
+  //     setStatus("Recording… Select Stop recording when the story is complete.");
+  //   } catch {
+  //     setStatus("Microphone access was unavailable. Check browser permissions or type the story.");
+  //   }
+  // };
+
+
+  const toggleRecording = () => {
+  if (recording && recognitionRef.current) {
+    setStatus("Finishing voice input...");
+    recognitionRef.current.stop();
+    return;
+  }
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    setStatus(
+      "Speech recognition is not supported in this browser. Try Chrome or Edge, or type your story."
+    );
+    return;
+  }
+
+  const languageLocales = {
+    hi: "hi-IN",
+    en: "en-IN",
+    ur: "ur-PK",
+  };
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = languageLocales[form.language] || "hi-IN";
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  let recognitionError = false;
+
+  recognition.onstart = () => {
+    setRecording(true);
+    setStatus("Listening... Speak your artisan story.");
+  };
+
+  recognition.onresult = (event) => {
+    let finalTranscript = "";
+    let interimTranscript = "";
+
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const transcript = event.results[i][0].transcript;
+
+      if (event.results[i].isFinal) {
+        finalTranscript += transcript;
+      } else {
+        interimTranscript += transcript;
+      }
     }
 
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      setStatus("Audio recording is not supported in this browser. You can type the story instead.");
-      return;
+    if (finalTranscript.trim()) {
+      setForm((current) => ({
+        ...current,
+        story: current.story
+          ? `${current.story}\n${finalTranscript.trim()}`
+          : finalTranscript.trim(),
+      }));
     }
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
-      recorderRef.current = recorder;
-      chunksRef.current = [];
-      recorder.ondataavailable = (event) => {
-        if (event.data.size) chunksRef.current.push(event.data);
-      };
-      recorder.onstop = async () => {
-        stream.getTracks().forEach((track) => track.stop());
-        const audio = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
-        setBusy(true);
-        try {
-          const result = await transcribeArtisanAudio(audio, form.language);
-          const transcript = result.transcript || result.text || "";
-          if (transcript) {
-            setForm((current) => ({
-              ...current,
-              story: current.story ? current.story + "\n" + transcript : transcript,
-            }));
-            setStatus("Voice story transcribed. Please check the transcript for mistakes.");
-          } else {
-            setStatus("The transcription service returned no text.");
-          }
-        } catch (error) {
-          setStatus(error.message);
-        } finally {
-          setBusy(false);
-        }
-      };
-      recorder.start();
-      setRecording(true);
-      setStatus("Recording… Select Stop recording when the story is complete.");
-    } catch {
-      setStatus("Microphone access was unavailable. Check browser permissions or type the story.");
+    if (interimTranscript.trim()) {
+      setStatus("Listening: " + interimTranscript);
     }
   };
+
+  recognition.onerror = (event) => {
+    recognitionError = true;
+
+    const messages = {
+      "not-allowed": "Microphone permission denied. Allow microphone access in your browser.",
+      "service-not-allowed": "The browser speech recognition service is unavailable.",
+      "no-speech": "No speech was detected. Please try again.",
+      network: "Speech recognition network error. Check your internet connection.",
+      "language-not-supported": "This browser does not support the selected language.",
+    };
+
+    setStatus(
+      messages[event.error] ||
+      "Speech recognition encountered an error. Please try again."
+    );
+
+    setRecording(false);
+  };
+
+  recognition.onend = () => {
+    setRecording(false);
+
+    if (recognitionRef.current === recognition) {
+      recognitionRef.current = null;
+    }
+
+    if (!recognitionError) {
+      setStatus((current) =>
+        current.startsWith("Listening") ||
+        current.startsWith("Finishing")
+          ? "Voice input finished. Please review your story."
+          : current
+      );
+    }
+  };
+
+  recognitionRef.current = recognition;
+
+  try {
+    recognition.start();
+  } catch {
+    recognitionRef.current = null;
+    setRecording(false);
+    setStatus("Could not start speech recognition. Please try again.");
+  }
+};
 
   return (
     <main className="artisan-studio">
