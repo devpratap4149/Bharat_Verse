@@ -6,18 +6,19 @@
 //       to={`/artisan/${artisan.id}`}
 //       className="artisan-card"
 //     >
-
-//       {/* IMAGE */}
 //       <div className="artisan-image">
 //         <img
 //           src={artisan.image}
 //           alt={artisan.name}
+//           onError={(event) => {
+//             event.currentTarget.onerror = null;
+//             event.currentTarget.src =
+//               "https://placehold.co/600x400?text=BharatVerse+Artisan";
+//           }}
 //         />
 //       </div>
 
-//       {/* CONTENT */}
 //       <div className="artisan-card-content">
-
 //         <p className="artisan-craft">
 //           {artisan.craft}
 //         </p>
@@ -28,32 +29,36 @@
 //           📍 {artisan.city}
 //         </p>
 
-//         <p className="artisan-experience">
-//           {artisan.experience} of experience
-//         </p>
+//         {artisan.experience && (
+//           <p className="artisan-experience">
+//             {artisan.experience}
+//             {artisan.experience !== "Experience not specified"
+//               ? " of experience"
+//               : ""}
+//           </p>
+//         )}
 
 //         <p className="artisan-description">
-//           {artisan.description}
+//           {artisan.description ||
+//             artisan.story ||
+//             "Discover this artisan's traditional craft."}
 //         </p>
 
-//         {/* FOOTER */}
 //         <div className="artisan-footer">
-
-//           <span>
-//             {artisan.speciality}
-//           </span>
+//           <span>{artisan.speciality}</span>
 
 //           <span className="explore-link">
 //             View Story →
 //           </span>
-
 //         </div>
-
 //       </div>
-
 //     </Link>
 //   );
 // }
+
+
+
+
 
 
 
@@ -79,9 +84,7 @@ export default function ArtisanCard({ artisan }) {
       </div>
 
       <div className="artisan-card-content">
-        <p className="artisan-craft">
-          {artisan.craft}
-        </p>
+        <p className="artisan-craft">{artisan.craft}</p>
 
         <h3>{artisan.name}</h3>
 
@@ -92,9 +95,6 @@ export default function ArtisanCard({ artisan }) {
         {artisan.experience && (
           <p className="artisan-experience">
             {artisan.experience}
-            {artisan.experience !== "Experience not specified"
-              ? " of experience"
-              : ""}
           </p>
         )}
 
@@ -106,10 +106,7 @@ export default function ArtisanCard({ artisan }) {
 
         <div className="artisan-footer">
           <span>{artisan.speciality}</span>
-
-          <span className="explore-link">
-            View Story →
-          </span>
+          <span className="explore-link">View Story →</span>
         </div>
       </div>
     </Link>

@@ -16,6 +16,8 @@ const emptyForm = {
   craft: "",
   village: "",
   district: "",
+  experience: "",
+  significance: "",
   language: "hi",
   productName: "",
   materials: "",
@@ -128,7 +130,7 @@ export default function ArtisanStudio() {
           supabase
             .from("artisan_profiles")
             .select(
-              "artisan_name, craft, village, district, bio, preferred_language"
+              "artisan_name, craft, village, district, bio, preferred_language, experience, significance"
             )
             .eq("id", user.id)
             .maybeSingle(),
@@ -160,6 +162,10 @@ export default function ArtisanStudio() {
             craft: current.craft || profile.craft || "",
             village: current.village || profile.village || "",
             district: current.district || profile.district || "",
+            experience:
+              current.experience || profile.experience || "",
+            significance:
+              current.significance || profile.significance || "",
             story: current.story || profile.bio || "",
             language:
               profile.preferred_language || current.language,
@@ -216,15 +222,16 @@ export default function ArtisanStudio() {
   const handleImageChange = (event) => {
     const file = event.target.files?.[0];
 
-    // Reset the input so the same file can be selected again.
     event.target.value = "";
 
     if (!file) return;
 
-    if (!Object.prototype.hasOwnProperty.call(
-      ALLOWED_IMAGE_TYPES,
-      file.type
-    )) {
+    if (
+      !Object.prototype.hasOwnProperty.call(
+        ALLOWED_IMAGE_TYPES,
+        file.type
+      )
+    ) {
       setStatus("Please select a JPEG, PNG or WebP image.");
       return;
     }
@@ -417,6 +424,8 @@ export default function ArtisanStudio() {
             craft: form.craft.trim() || null,
             village: form.village.trim() || null,
             district: form.district.trim() || null,
+            experience: form.experience.trim() || null,
+            significance: form.significance.trim() || null,
             preferred_language: form.language,
             bio: form.story.trim() || null,
             updated_at: new Date().toISOString(),
@@ -803,6 +812,27 @@ export default function ArtisanStudio() {
                   value={form.district}
                   onChange={update}
                   placeholder="Your district"
+                />
+              </label>
+
+              <label>
+                Years of experience
+                <input
+                  name="experience"
+                  value={form.experience}
+                  onChange={update}
+                  placeholder="e.g. 15+ Years or Since 1998"
+                />
+              </label>
+
+              <label className="studio-full">
+                Cultural significance of your craft
+                <textarea
+                  name="significance"
+                  value={form.significance}
+                  onChange={update}
+                  rows="4"
+                  placeholder="Describe the cultural heritage, traditions and importance of your craft..."
                 />
               </label>
             </div>
