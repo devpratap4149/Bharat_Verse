@@ -1,440 +1,1155 @@
 
+/* ============================================================
+   BHARATVERSE — ARTISAN STUDIO
+   Hybrid Liquid Glass + Luxury Editorial
+   Dark charcoal / antique bronze / warm amber
+   Existing JSX and functionality preserved
+   ============================================================ */
+
 .artisan-studio {
+  --studio-bg: #0d0d0c;
+  --studio-panel: rgba(31, 29, 26, 0.72);
+  --studio-panel-deep: rgba(19, 18, 17, 0.76);
+  --studio-glass: rgba(255, 255, 255, 0.045);
+  --studio-glass-hover: rgba(255, 255, 255, 0.075);
+  --studio-border: rgba(255, 255, 255, 0.105);
+  --studio-border-light: rgba(255, 255, 255, 0.16);
+  --studio-bronze: #c18b5b;
+  --studio-amber: #e3b27f;
+  --studio-cream: #f1e8dc;
+  --studio-text: #eee8df;
+  --studio-muted: #aaa198;
+  --studio-subtle: #777169;
+
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  background: #f7f5ef;
-  color: #25251f;
-  padding: 48px clamp(18px, 5vw, 76px) 80px;
+  padding: 50px clamp(18px, 5vw, 76px) 80px;
+  color: var(--studio-text);
+  background:
+    radial-gradient(
+      ellipse at 14% 8%,
+      rgba(171, 107, 58, 0.13),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 88% 24%,
+      rgba(133, 84, 48, 0.11),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 52% 100%,
+      rgba(111, 73, 43, 0.09),
+      transparent 38%
+    ),
+    var(--studio-bg);
+  font-family: Inter, "Segoe UI", sans-serif;
 }
 
-.studio-hero {
+/* Subtle ambient glass lighting */
+
+.artisan-studio::before {
+  position: absolute;
+  z-index: -1;
+  top: 100px;
+  left: 50%;
+  width: min(850px, 90%);
+  height: 500px;
+  content: "";
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(192, 127, 72, 0.075),
+    transparent 68%
+  );
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+/* ============================================================
+   HERO — EDITORIAL TYPOGRAPHY
+   ============================================================ */
+
+.artisan-studio .studio-hero {
   max-width: 850px;
-  margin: 0 auto 38px;
+  margin: 0 auto 44px;
   text-align: center;
 }
 
-.studio-eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  font-weight: 800;
-  color: #9a6538;
+.artisan-studio .studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--studio-amber);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
 }
 
-.studio-hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  line-height: 1.08;
-  margin: 14px 0;
-  color: #29271f;
+.artisan-studio .studio-eyebrow::before,
+.artisan-studio .studio-eyebrow::after {
+  width: 22px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(227, 178, 127, 0.7)
+  );
 }
 
-.studio-hero > p:not(.studio-eyebrow) {
-  font-size: 1.05rem;
-  color: #6c685f;
-  line-height: 1.7;
+.artisan-studio .studio-eyebrow::after {
+  transform: rotate(180deg);
 }
 
-.studio-local-note {
+.artisan-studio .studio-hero h1 {
+  margin: 17px 0 15px;
+  color: #f6eee4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.45rem, 5vw, 4.25rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.artisan-studio .studio-hero > p:not(.studio-eyebrow) {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #b5aaa0;
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.artisan-studio .studio-local-note {
   display: inline-block;
-  margin-top: 10px;
-  padding: 8px 13px;
+  margin-top: 18px;
+  padding: 9px 15px;
+  color: #d6b795;
+  background: rgba(193, 139, 91, 0.075);
+  border: 1px solid rgba(193, 139, 91, 0.19);
   border-radius: 30px;
-  background: #eee8dc;
-  color: #78634c;
-  font-size: 0.82rem;
+  font-size: 0.77rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.studio-layout {
-  max-width: 1180px;
-  margin: auto;
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+
+.artisan-studio .studio-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.8fr);
-  gap: 24px;
   align-items: start;
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.studio-form,
-.studio-preview {
-  background: #fff;
-  border: 1px solid #e9e3d8;
-  border-radius: 18px;
-  box-shadow: 0 12px 35px #3d2c1609;
+/* ============================================================
+   LIQUID GLASS PANELS
+   ============================================================ */
+
+.artisan-studio .studio-form,
+.artisan-studio .studio-preview {
+  min-width: 0;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.012) 42%,
+      rgba(193, 139, 91, 0.035)
+    ),
+    var(--studio-panel);
+  border: 1px solid var(--studio-border);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.29),
+    0 5px 18px rgba(0, 0, 0, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.018);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
 }
 
-.studio-section {
-  padding: 28px;
-  border-bottom: 1px solid #eee9e1;
+/* ============================================================
+   FORM SECTIONS
+   ============================================================ */
+
+.artisan-studio .studio-section {
+  position: relative;
+  padding: 29px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
 }
 
-.studio-section:last-child {
+.artisan-studio .studio-section:last-child {
   border-bottom: 0;
 }
 
-.studio-section-heading {
+.artisan-studio .studio-section-heading {
   display: flex;
-  gap: 15px;
   align-items: flex-start;
-  margin-bottom: 22px;
+  gap: 15px;
+  margin-bottom: 23px;
 }
 
-.studio-section-heading > span {
+.artisan-studio .studio-section-heading > span {
   display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 50%;
-  background: #f2e8d9;
-  color: #956339;
+  color: #261a10;
+  background:
+    linear-gradient(
+      145deg,
+      #efd0a9,
+      #c18b5b
+    );
+  border: 1px solid rgba(255, 226, 193, 0.5);
+  border-radius: 12px;
+  box-shadow:
+    0 5px 20px rgba(193, 139, 91, 0.17),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-size: 0.77rem;
   font-weight: 800;
-  font-size: 0.8rem;
 }
 
-.studio-section h2,
-.studio-preview h2 {
-  font-family: Georgia, serif;
-  font-size: 1.45rem;
-  margin: 0 0 5px;
+.artisan-studio .studio-section h2,
+.artisan-studio .studio-preview h2 {
+  margin: 0 0 6px;
+  color: #f0e7dc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.48rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
-.studio-section-heading p {
+.artisan-studio .studio-section-heading p {
   margin: 0;
-  color: #827d73;
-  font-size: 0.9rem;
+  color: var(--studio-muted);
+  font-size: 0.83rem;
+  line-height: 1.6;
 }
 
-.studio-fields {
+/* ============================================================
+   FORM FIELDS — INSET GLASS
+   ============================================================ */
+
+.artisan-studio .studio-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.studio-fields label,
-.studio-story-label {
+.artisan-studio .studio-fields label,
+.artisan-studio .studio-story-label {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 7px;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #514b41;
+  gap: 8px;
+  color: #d8cec2;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
-.studio-fields input,
-.studio-fields select,
-.studio-fields textarea,
-.studio-story-label textarea {
+.artisan-studio .studio-fields input,
+.artisan-studio .studio-fields select,
+.artisan-studio .studio-fields textarea,
+.artisan-studio .studio-story-label textarea {
   width: 100%;
-  border: 1px solid #ded8ce;
-  border-radius: 9px;
-  padding: 12px 13px;
-  background: #fff;
-  color: #29271f;
-  font: inherit;
-  font-weight: 400;
+  min-width: 0;
+  padding: 12px 14px;
+  color: #f2ebe2;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(0, 0, 0, 0.22),
+      rgba(255, 255, 255, 0.025)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.105);
+  border-radius: 11px;
   outline: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 400;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.17),
+    0 1px 0 rgba(255, 255, 255, 0.025);
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
-.studio-fields input:focus,
-.studio-fields select:focus,
-.studio-fields textarea:focus,
-.studio-story-label textarea:focus {
-  border-color: #b77b43;
-  box-shadow: 0 0 0 3px #b77b431a;
+.artisan-studio .studio-fields input::placeholder,
+.artisan-studio .studio-fields textarea::placeholder,
+.artisan-studio .studio-story-label textarea::placeholder {
+  color: #77716a;
 }
 
-.studio-full {
-  grid-column: 1 / -1;
+.artisan-studio .studio-fields input:hover,
+.artisan-studio .studio-fields select:hover,
+.artisan-studio .studio-fields textarea:hover {
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
-.studio-story-label textarea {
-  resize: vertical;
+.artisan-studio .studio-fields input:focus,
+.artisan-studio .studio-fields select:focus,
+.artisan-studio .studio-fields textarea:focus,
+.artisan-studio .studio-story-label textarea:focus {
+  background: rgba(193, 139, 91, 0.065);
+  border-color: rgba(227, 178, 127, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(193, 139, 91, 0.09),
+    inset 0 1px 5px rgba(0, 0, 0, 0.12);
 }
 
-/* Product image upload */
-.studio-fields input[type="file"] {
-  padding: 10px;
-  font-size: 0.85rem;
+.artisan-studio .studio-fields select {
+  color-scheme: dark;
   cursor: pointer;
 }
 
-.studio-fields label small {
-  color: #827d73;
-  font-weight: 400;
-  line-height: 1.5;
+.artisan-studio .studio-fields select option {
+  color: #f2ebe2;
+  background: #211e1a;
 }
 
-.studio-image-preview {
+.artisan-studio .studio-fields textarea,
+.artisan-studio .studio-story-label textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.artisan-studio .studio-fields .studio-full,
+.artisan-studio .studio-full {
+  grid-column: 1 / -1;
+}
+
+.artisan-studio .studio-fields label small {
+  color: #93897e;
+  font-size: 0.73rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* FILE UPLOAD */
+
+.artisan-studio .studio-fields input[type="file"] {
+  padding: 10px;
+  color: #bdb1a4;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.artisan-studio .studio-fields input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 12px;
+  color: #e8c6a2;
+  background: rgba(193, 139, 91, 0.12);
+  border: 1px solid rgba(193, 139, 91, 0.25);
+  border-radius: 7px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* SELECTED IMAGE */
+
+.artisan-studio .studio-image-preview {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
-.studio-image-preview img {
+.artisan-studio .studio-image-preview img {
   width: 100%;
   max-width: 320px;
   max-height: 260px;
   object-fit: contain;
-  border: 1px solid #e9e3d8;
+  background: #151412;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  background: #f7f5ef;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
-.studio-image-removal-note {
-  color: #956339;
-  font-size: 0.82rem;
+.artisan-studio .studio-image-removal-note {
+  color: var(--studio-amber);
+  font-size: 0.8rem;
   font-weight: 400;
 }
 
-/* Action buttons */
-.studio-actions {
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.artisan-studio .studio-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 11px;
+  margin-top: 20px;
 }
 
-.studio-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 16px;
-  font-weight: 700;
+.artisan-studio .studio-button {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 18px;
+  color: #e8ded2;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.025)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 650;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
 }
 
-.studio-button:hover:not(:disabled) {
-  transform: translateY(-1px);
+.artisan-studio .studio-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(193, 139, 91, 0.105);
+  border-color: rgba(227, 178, 127, 0.46);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
-.studio-button:disabled {
-  opacity: 0.55;
+.artisan-studio .studio-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.artisan-studio .studio-button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-.studio-button-primary {
-  background: #8b4d2b;
-  color: #fff;
+.artisan-studio .studio-button-primary {
+  color: #261a10;
+  background: linear-gradient(
+    135deg,
+    #e9c49b,
+    #c18b5b
+  );
+  border-color: rgba(255, 224, 190, 0.28);
+  box-shadow:
+    0 6px 22px rgba(166, 109, 61, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-.studio-button-secondary {
-  background: #f1ece4;
-  color: #554638;
+.artisan-studio .studio-button-primary:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    #f1d2ad,
+    #d19a68
+  );
+  box-shadow: 0 9px 27px rgba(166, 109, 61, 0.24);
 }
 
-.studio-hint,
-.studio-status {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: #76664f;
+.artisan-studio .studio-button-secondary {
+  color: #d9c6b1;
+}
+
+/* ============================================================
+   HINTS AND STATUS
+   ============================================================ */
+
+.artisan-studio .studio-hint,
+.artisan-studio .studio-status {
   margin: 14px 0 0;
-}
-
-.studio-status {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #f7f1e7;
-}
-
-/* Product preview */
-.studio-preview {
-  position: sticky;
-  top: 24px;
-  padding: 26px;
-}
-
-.studio-preview h2 {
-  font-size: 1.7rem;
-  margin: 14px 0;
-}
-
-.studio-preview > p {
-  font-size: 0.93rem;
-  color: #706b62;
+  color: #b6a28b;
+  font-size: 0.81rem;
   line-height: 1.65;
 }
 
-.studio-preview .studio-eyebrow {
+.artisan-studio .studio-status {
+  padding: 12px 14px;
+  color: #e5c49f;
+  background: rgba(193, 139, 91, 0.085);
+  border: 1px solid rgba(193, 139, 91, 0.21);
+  border-radius: 10px;
+}
+
+/* ============================================================
+   LIVE PRODUCT PREVIEW — FLOATING GLASS CARD
+   ============================================================ */
+
+.artisan-studio .studio-preview {
+  position: sticky;
+  top: 24px;
+  padding: 25px;
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.018) 45%,
+      rgba(193, 139, 91, 0.055)
+    ),
+    rgba(27, 25, 22, 0.78);
+  border-color: rgba(227, 178, 127, 0.16);
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.105);
+}
+
+.artisan-studio .studio-preview .studio-eyebrow {
   margin: 0;
 }
 
-.studio-preview-image {
+.artisan-studio .studio-preview h2 {
+  margin: 16px 0 12px;
+  color: #f3e8da;
+  font-size: 1.72rem;
+  line-height: 1.3;
+}
+
+.artisan-studio .studio-preview > p {
+  color: #b9afa3;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.artisan-studio .studio-preview-image {
   display: block;
   width: 100%;
   max-height: 260px;
-  margin-top: 18px;
+  margin-top: 19px;
   object-fit: contain;
-  border-radius: 12px;
-  background: #f7f5ef;
+  background: #151412;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 13px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
 }
 
-.studio-preview-rule {
+.artisan-studio .studio-preview-rule {
   height: 1px;
-  background: #eee8df;
-  margin: 22px 0;
+  margin: 23px 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(227, 178, 127, 0.35),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
 }
 
-.studio-preview dl {
+.artisan-studio .studio-preview dl {
   margin: 0;
 }
 
-.studio-preview dl div {
-  padding: 10px 0;
-  border-bottom: 1px solid #f0ece6;
+.artisan-studio .studio-preview dl div {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.studio-preview dt {
-  font-size: 0.72rem;
+.artisan-studio .studio-preview dt {
+  color: #a99b8b;
+  font-size: 0.69rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #9a8d7c;
-  font-weight: 800;
 }
 
-.studio-preview dd {
-  margin: 4px 0 0;
-  font-size: 0.9rem;
-  color: #39352e;
+.artisan-studio .studio-preview dd {
+  margin: 5px 0 0;
+  color: #eee3d6;
+  font-size: 0.87rem;
+  overflow-wrap: anywhere;
 }
 
-.studio-tags {
+.artisan-studio .studio-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   margin-top: 18px;
 }
 
-.studio-tags span {
-  padding: 6px 9px;
-  background: #f2ece2;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  color: #795b3d;
+.artisan-studio .studio-tags span {
+  padding: 7px 10px;
+  color: #e1bd96;
+  background: rgba(193, 139, 91, 0.105);
+  border: 1px solid rgba(193, 139, 91, 0.21);
+  border-radius: 30px;
+  font-size: 0.71rem;
 }
 
-.studio-review-note {
-  margin-top: 24px !important;
-  padding: 12px;
-  background: #fbf6ec;
-  border-left: 3px solid #c28a4e;
-  border-radius: 4px;
-  font-size: 0.78rem !important;
+.artisan-studio .studio-review-note {
+  margin-top: 23px !important;
+  padding: 13px;
+  color: #c9ad8c !important;
+  background: rgba(193, 139, 91, 0.075);
+  border: 1px solid rgba(193, 139, 91, 0.16);
+  border-left: 2px solid var(--studio-bronze);
+  border-radius: 4px 10px 10px 4px;
+  font-size: 0.76rem !important;
+  line-height: 1.65 !important;
 }
 
-/* My Listings */
-.my-listings {
+/* ============================================================
+   MY LISTINGS
+   ============================================================ */
+
+.artisan-studio .my-listings {
   display: grid;
-  gap: 16px;
-  margin-top: 20px;
+  gap: 14px;
+  max-width: 1180px;
+  margin: 23px auto 0;
 }
 
-.listing-card {
+.artisan-studio .listing-card {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 16px;
   padding: 18px;
-  border: 1px solid rgba(120, 120, 120, 0.25);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.015)
+    ),
+    rgba(29, 27, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.095);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease;
 }
 
-.listing-card-info {
+.artisan-studio .listing-card:hover {
+  transform: translateY(-2px);
+  background-color: rgba(42, 36, 29, 0.8);
+  border-color: rgba(193, 139, 91, 0.34);
+}
+
+.artisan-studio .listing-card-info {
   min-width: 0;
   flex: 1;
 }
 
-.listing-card h3 {
+.artisan-studio .listing-card h3 {
   margin: 0 0 8px;
+  color: #f0e5d9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
-.listing-card p {
-  margin: 0 0 8px;
+.artisan-studio .listing-card p {
+  margin: 0 0 9px;
+  color: #aaa095;
+  font-size: 0.81rem;
+  line-height: 1.6;
 }
 
-.listing-card-image {
+.artisan-studio .listing-card-image {
   width: 90px;
   height: 90px;
   flex: 0 0 90px;
   object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid #e9e3d8;
-  background: #f7f5ef;
+  background: #171512;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 11px;
 }
 
-.listing-status {
+.artisan-studio .listing-status {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 650;
   text-transform: capitalize;
 }
 
-.listing-status.draft {
-  background: #fff0cc;
-  color: #805400;
+.artisan-studio .listing-status.draft {
+  color: #e6c48f;
+  background: rgba(193, 139, 91, 0.13);
+  border: 1px solid rgba(193, 139, 91, 0.21);
 }
 
-.listing-status.published {
-  background: #d9f5df;
-  color: #17652b;
+.artisan-studio .listing-status.published {
+  color: #a7d7b2;
+  background: rgba(75, 151, 91, 0.13);
+  border: 1px solid rgba(75, 151, 91, 0.22);
 }
 
-.listing-status.archived {
-  background: #e5e5e5;
-  color: #444;
+.artisan-studio .listing-status.archived {
+  color: #b5ada4;
+  background: rgba(150, 150, 150, 0.1);
+  border: 1px solid rgba(150, 150, 150, 0.16);
 }
 
-/* Responsive layout */
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+.artisan-studio button:focus-visible,
+.artisan-studio input:focus-visible,
+.artisan-studio select:focus-visible,
+.artisan-studio textarea:focus-visible {
+  outline: 2px solid var(--studio-amber);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
 @media (max-width: 850px) {
-  .studio-layout {
+  .artisan-studio .studio-layout {
     grid-template-columns: 1fr;
   }
 
-  .studio-preview {
+  .artisan-studio .studio-preview {
     position: static;
     grid-row: 1;
   }
 }
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
 
 @media (max-width: 560px) {
   .artisan-studio {
     padding: 32px 14px 55px;
   }
 
-  .studio-section {
-    padding: 20px 16px;
+  .artisan-studio .studio-hero {
+    margin-bottom: 30px;
   }
 
-  .studio-fields {
+  .artisan-studio .studio-hero h1 {
+    font-size: clamp(2.15rem, 10vw, 3rem);
+  }
+
+  .artisan-studio .studio-section {
+    padding: 21px 16px;
+  }
+
+  .artisan-studio .studio-fields {
     grid-template-columns: 1fr;
   }
 
-  .studio-full {
+  .artisan-studio .studio-fields .studio-full,
+  .artisan-studio .studio-full {
     grid-column: auto;
   }
 
-  .studio-actions {
+  .artisan-studio .studio-actions {
     flex-direction: column;
   }
 
-  .studio-button {
+  .artisan-studio .studio-button {
     width: 100%;
+  }
+
+  .artisan-studio .studio-preview {
+    padding: 20px;
   }
 }
 
 @media (max-width: 600px) {
-  .listing-card {
+  .artisan-studio .listing-card {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .listing-card-image {
+  .artisan-studio .listing-card-image {
     width: 100%;
     max-width: 220px;
     height: 160px;
     flex-basis: auto;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .artisan-studio *,
+  .artisan-studio *::before,
+  .artisan-studio *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ============================================================
+   BHARATVERSE — PREMIUM LIQUID GLASS REFINEMENT
+   Append this block at the VERY END of ArtisanStudio.css
+   ============================================================ */
+
+/* 1. Richer ambient light behind the interface */
+
+.artisan-studio {
+  background:
+    radial-gradient(
+      ellipse at 8% 18%,
+      rgba(193, 139, 91, 0.17),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 92% 12%,
+      rgba(227, 178, 127, 0.105),
+      transparent 31%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(115, 91, 69, 0.09),
+      transparent 45%
+    ),
+    linear-gradient(145deg, #11100f, #090909 65%, #15110d);
+}
+
+/* 2. Multi-layer glass surfaces */
+
+.artisan-studio .studio-form,
+.artisan-studio .studio-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.105),
+      rgba(255, 255, 255, 0.025) 35%,
+      rgba(193, 139, 91, 0.055) 75%,
+      rgba(255, 255, 255, 0.018)
+    ),
+    rgba(25, 24, 22, 0.61);
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.42),
+    0 8px 28px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 1px 0 0 rgba(255, 255, 255, 0.055),
+    inset -1px 0 0 rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(34px) saturate(155%);
+  -webkit-backdrop-filter: blur(34px) saturate(155%);
+}
+
+/* 3. Moving-light appearance without actual animation */
+
+.artisan-studio .studio-form::before,
+.artisan-studio .studio-preview::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(255, 255, 255, 0.14),
+      transparent 37%
+    ),
+    radial-gradient(
+      ellipse at 100% 45%,
+      rgba(193, 139, 91, 0.09),
+      transparent 38%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.045),
+      transparent 30%,
+      transparent 72%,
+      rgba(255, 255, 255, 0.025)
+    );
+}
+
+/* Fine reflective edge */
+
+.artisan-studio .studio-form::after,
+.artisan-studio .studio-preview::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(193, 139, 91, 0.07);
+  pointer-events: none;
+}
+
+/* Keep actual form and preview content above the glass layers */
+
+.artisan-studio .studio-form > *,
+.artisan-studio .studio-preview > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 4. More refined section separators */
+
+.artisan-studio .studio-section {
+  border-bottom-color: rgba(255, 255, 255, 0.085);
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.012),
+    transparent 55%
+  );
+}
+
+.artisan-studio .studio-section-heading > span {
+  box-shadow:
+    0 7px 24px rgba(193, 139, 91, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px rgba(75, 43, 21, 0.16);
+}
+
+/* 5. Inset liquid-glass input fields */
+
+.artisan-studio .studio-fields input,
+.artisan-studio .studio-fields select,
+.artisan-studio .studio-fields textarea,
+.artisan-studio .studio-story-label textarea {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.012) 48%,
+      rgba(0, 0, 0, 0.13)
+    ),
+    rgba(12, 12, 11, 0.48);
+
+  border-color: rgba(255, 255, 255, 0.14);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.12),
+    0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.artisan-studio .studio-fields input:hover,
+.artisan-studio .studio-fields select:hover,
+.artisan-studio .studio-fields textarea:hover,
+.artisan-studio .studio-story-label textarea:hover {
+  background-color: rgba(193, 139, 91, 0.055);
+  border-color: rgba(227, 178, 127, 0.32);
+}
+
+.artisan-studio .studio-fields input:focus,
+.artisan-studio .studio-fields select:focus,
+.artisan-studio .studio-fields textarea:focus,
+.artisan-studio .studio-story-label textarea:focus {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(227, 178, 127, 0.09),
+      rgba(255, 255, 255, 0.025)
+    ),
+    rgba(12, 12, 11, 0.55);
+
+  border-color: rgba(227, 178, 127, 0.76);
+
+  box-shadow:
+    0 0 0 3px rgba(193, 139, 91, 0.12),
+    0 0 24px rgba(193, 139, 91, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* 6. Premium glass buttons */
+
+.artisan-studio .studio-button {
+  border-color: rgba(255, 255, 255, 0.17);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.105),
+      rgba(255, 255, 255, 0.025)
+    ),
+    rgba(255, 255, 255, 0.025);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    0 5px 18px rgba(0, 0, 0, 0.16);
+}
+
+.artisan-studio .studio-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: rgba(227, 178, 127, 0.55);
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.25),
+    0 0 18px rgba(193, 139, 91, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.artisan-studio .studio-button-primary {
+  background:
+    linear-gradient(
+      120deg,
+      #f0d2ae 0%,
+      #d4a274 45%,
+      #b77d4e 100%
+    );
+
+  border-color: rgba(255, 231, 204, 0.56);
+
+  box-shadow:
+    0 8px 28px rgba(169, 109, 61, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -2px 4px rgba(93, 51, 25, 0.12);
+}
+
+/* 7. Product preview gets a stronger glass identity */
+
+.artisan-studio .studio-preview {
+  background:
+    radial-gradient(
+      ellipse at 80% 0%,
+      rgba(227, 178, 127, 0.12),
+      transparent 44%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.105),
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(193, 139, 91, 0.075)
+    ),
+    rgba(24, 22, 20, 0.66);
+
+  border-color: rgba(227, 178, 127, 0.25);
+
+  box-shadow:
+    0 30px 85px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(193, 139, 91, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.artisan-studio .studio-preview-image {
+  border-color: rgba(255, 255, 255, 0.19);
+
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(193, 139, 91, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 8. Floating listing cards */
+
+.artisan-studio .listing-card {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.085),
+      rgba(255, 255, 255, 0.018) 55%,
+      rgba(193, 139, 91, 0.045)
+    ),
+    rgba(25, 24, 22, 0.65);
+
+  border-color: rgba(255, 255, 255, 0.13);
+
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+.artisan-studio .listing-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(227, 178, 127, 0.4);
+
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.27),
+    0 0 20px rgba(193, 139, 91, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+/* 9. Refined image borders */
+
+.artisan-studio .studio-image-preview img,
+.artisan-studio .listing-card-image {
+  border-color: rgba(255, 255, 255, 0.18);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 10. Smooth transitions */
+
+.artisan-studio .studio-preview,
+.artisan-studio .studio-form,
+.artisan-studio .listing-card {
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+}
+
+/* 11. Smaller screens: retain glass without excessive blur */
+
+@media (max-width: 850px) {
+  .artisan-studio .studio-form,
+  .artisan-studio .studio-preview {
+    backdrop-filter: blur(25px) saturate(140%);
+    -webkit-backdrop-filter: blur(25px) saturate(140%);
+  }
+}
+
+@media (max-width: 560px) {
+  .artisan-studio .studio-form,
+  .artisan-studio .studio-preview {
+    border-radius: 16px;
+  }
+
+  .artisan-studio .studio-form,
+  .artisan-studio .studio-preview,
+  .artisan-studio .listing-card {
+    backdrop-filter: blur(19px) saturate(135%);
+    -webkit-backdrop-filter: blur(19px) saturate(135%);
   }
 }
