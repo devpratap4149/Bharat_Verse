@@ -4,7 +4,7 @@
 // import "./Navbar.css";
 
 // export default function Navbar() {
-//   const { user, loading, signOut } = useAuth();
+//   const { user, accountType, loading, signOut } = useAuth();
 //   const navigate = useNavigate();
 
 //   const handleLogout = async () => {
@@ -32,7 +32,21 @@
 //       <div className="navbar-links">
 //         <Link to="/explore">Explore</Link>
 //         <Link to="/artisans">Artisans</Link>
-//         <Link to="/artisan-studio">Artisan Studio</Link>
+
+//         {!loading && (
+//           <>
+//             {user && accountType === "artisan" ? (
+//               <Link to="/artisan-studio">
+//                 Artisan Studio
+//               </Link>
+//             ) : user ? (
+//               <Link to="/signup" className="navbar-signup">
+//                 Become a Seller
+//               </Link>
+//             ) : null}
+//           </>
+//         )}
+
 //         <Link to="/ai-guide">AI Guide</Link>
 //         <Link to="/solo-women">Safe Yatra</Link>
 //         <Link to="/about">About</Link>
@@ -66,6 +80,11 @@
 //     </nav>
 //   );
 // }
+
+
+
+
+
 
 
 
@@ -122,7 +141,7 @@ export default function Navbar() {
         )}
 
         <Link to="/ai-guide">AI Guide</Link>
-        <Link to="/solo-women">Safe Yatra</Link>
+        <Link to="/safe-yatra">Safe Yatra</Link>
         <Link to="/about">About</Link>
 
         {!loading && (

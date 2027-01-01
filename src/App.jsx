@@ -78,13 +78,14 @@
 
 
 
-import { Routes, Route } from "react-router-dom";
+
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import PlaceDetails from "./pages/PlaceDetails";
-import SoloWomen from "./pages/SoloWomen";
+
 import SafeYatra from "./pages/SafeYatra";
 import SafeYatraDetails from "./pages/SafeYatraDetails";
 import Artisans from "./pages/Artisans";
@@ -109,9 +110,13 @@ function App() {
 
         <Route path="/place/:id" element={<PlaceDetails />} />
 
-        <Route path="/solo-women" element={<SoloWomen />} />
+        {/* <Route path="/solo-women" element={<SoloWomen />} />
+
+        <Route path="/safe-yatra" element={<SafeYatra />} /> */}
 
         <Route path="/safe-yatra" element={<SafeYatra />} />
+
+        <Route path="/safe-yatra/:id" element={<SafeYatraDetails />} />
 
         <Route path="/safe-yatra/:id" element={<SafeYatraDetails />} />
 
