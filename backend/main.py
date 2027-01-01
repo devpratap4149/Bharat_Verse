@@ -327,6 +327,7 @@
 import json
 import math
 import os
+import socket
 import threading
 import time
 import urllib.error
@@ -628,13 +629,85 @@ def health_check():
     }
 
 
+# @app.get("/api/safe-yatra/connection-check")
+# def safe_yatra_connection_check():
+#     """Temporarily diagnose outbound HTTPS and Overpass connectivity."""
+
+#     results = {}
+
+#     # Test 1: General HTTPS connectivity.
+#     try:
+#         request = urllib.request.Request(
+#             "https://example.com",
+#             headers={"User-Agent": "BharatVerse-Diagnostic/1.0"},
+#         )
+
+#         with urllib.request.urlopen(request, timeout=10) as response:
+#             results["general_https"] = {
+#                 "status": "success",
+#                 "http_status": response.status,
+#             }
+
+#     except Exception as error:
+#         results["general_https"] = {
+#             "status": "failed",
+#             "error": repr(error),
+#         }
+
+#     # Test 2 and 3: Test both Overpass providers.
+#     providers = {
+#         "current_overpass": OVERPASS_URL,
+#         "alternative_overpass": (
+#             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+#         ),
+#     }
+
+#     query = "[out:json][timeout:10];node(1);out;"
+
+#     for provider_name, provider_url in providers.items():
+#         try:
+#             request = urllib.request.Request(
+#                 provider_url,
+#                 data=urllib.parse.urlencode(
+#                     {"data": query}
+#                 ).encode("utf-8"),
+#                 headers={
+#                     "User-Agent": "BharatVerse-SafeYatra/1.0",
+#                     "Content-Type": "application/x-www-form-urlencoded",
+#                 },
+#                 method="POST",
+#             )
+
+#             with urllib.request.urlopen(request, timeout=20) as response:
+#                 data = json.loads(response.read().decode("utf-8"))
+
+#                 results[provider_name] = {
+#                     "status": "success",
+#                     "http_status": response.status,
+#                     "elements_returned": len(data.get("elements", [])),
+#                 }
+
+#         except Exception as error:
+#             results[provider_name] = {
+#                 "status": "failed",
+#                 "error": repr(error),
+#             }
+
+#     return {
+#         "diagnostic": "Safe Yatra provider connectivity",
+#         "results": results,
+#         "temporary": True,
+#     }
+
+
+
 @app.get("/api/safe-yatra/connection-check")
 def safe_yatra_connection_check():
-    """Temporarily diagnose outbound HTTPS and Overpass connectivity."""
+    """Temporarily diagnose DNS and network connectivity."""
 
     results = {}
 
-    # Test 1: General HTTPS connectivity.
+    # Test 1: General HTTPS.
     try:
         request = urllib.request.Request(
             "https://example.com",
@@ -653,47 +726,74 @@ def safe_yatra_connection_check():
             "error": repr(error),
         }
 
-    # Test 2 and 3: Test both Overpass providers.
+    # Test 2: DNS and TCP connectivity for both providers.
     providers = {
-        "current_overpass": OVERPASS_URL,
-        "alternative_overpass": (
-            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
-        ),
+        "current_overpass": "overpass-api.de",
+        "alternative_overpass": "maps.mail.ru",
     }
 
-    query = "[out:json][timeout:10];node(1);out;"
+    for provider_name, hostname in providers.items():
+        provider_result = {
+            "hostname": hostname,
+        }
 
-    for provider_name, provider_url in providers.items():
         try:
-            request = urllib.request.Request(
-                provider_url,
-                data=urllib.parse.urlencode(
-                    {"data": query}
-                ).encode("utf-8"),
-                headers={
-                    "User-Agent": "BharatVerse-SafeYatra/1.0",
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                method="POST",
+            addresses = socket.getaddrinfo(
+                hostname,
+                443,
+                type=socket.SOCK_STREAM,
             )
 
-            with urllib.request.urlopen(request, timeout=20) as response:
-                data = json.loads(response.read().decode("utf-8"))
+            unique_addresses = {}
 
-                results[provider_name] = {
-                    "status": "success",
-                    "http_status": response.status,
-                    "elements_returned": len(data.get("elements", [])),
+            for family, socktype, protocol, _, address in addresses:
+                unique_addresses[(family, address[0])] = (
+                    family,
+                    socktype,
+                    protocol,
+                    address,
+                )
+
+            provider_result["dns"] = [
+                {
+                    "ip": address[1],
+                    "family": "IPv6" if family == socket.AF_INET6 else "IPv4",
+                }
+                for family, address in unique_addresses.values()
+            ]
+
+            connection_tests = []
+
+            for family, socktype, protocol, address in list(
+                unique_addresses.values()
+            )[:4]:
+                test = {
+                    "ip": address[0],
+                    "family": "IPv6" if family == socket.AF_INET6 else "IPv4",
                 }
 
+                try:
+                    with socket.socket(family, socktype, protocol) as sock:
+                        sock.settimeout(5)
+                        sock.connect(address)
+
+                    test["status"] = "success"
+
+                except Exception as error:
+                    test["status"] = "failed"
+                    test["error"] = repr(error)
+
+                connection_tests.append(test)
+
+            provider_result["tcp_443"] = connection_tests
+
         except Exception as error:
-            results[provider_name] = {
-                "status": "failed",
-                "error": repr(error),
-            }
+            provider_result["dns_error"] = repr(error)
+
+        results[provider_name] = provider_result
 
     return {
-        "diagnostic": "Safe Yatra provider connectivity",
+        "diagnostic": "Safe Yatra DNS and network check",
         "results": results,
         "temporary": True,
     }
