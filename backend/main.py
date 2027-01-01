@@ -705,7 +705,7 @@ def get_safe_yatra_facilities(payload: SafeYatraFacilitiesRequest):
 
     except (urllib.error.URLError, TimeoutError) as error:
         print(
-            f"Overpass connection error: {type(error).__name__}",
+            f"Overpass connection error: {error!r}",
             flush=True,
         )
         raise HTTPException(
@@ -715,7 +715,7 @@ def get_safe_yatra_facilities(payload: SafeYatraFacilitiesRequest):
 
     except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as error:
         print(
-            f"Overpass response error: {type(error).__name__}",
+            f"Overpass response error: {error!r}",
             flush=True,
         )
         raise HTTPException(
