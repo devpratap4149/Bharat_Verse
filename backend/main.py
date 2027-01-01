@@ -808,6 +808,45 @@ def safe_yatra_connection_check():
 
         results[provider_name] = provider_result
 
+        # Test 3: Actual HTTPS POST to the alternative Overpass API.
+    try:
+        alternative_url = (
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+        )
+
+        test_query = "[out:json][timeout:10];node(1);out;"
+
+        request = urllib.request.Request(
+            alternative_url,
+            data=urllib.parse.urlencode(
+                {"data": test_query}
+            ).encode("utf-8"),
+            headers={
+                "User-Agent": "BharatVerse-SafeYatra/1.0",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            method="POST",
+        )
+
+        with urllib.request.urlopen(request, timeout=30) as response:
+            response_data = json.loads(
+                response.read().decode("utf-8")
+            )
+
+            results["alternative_overpass_api"] = {
+                "status": "success",
+                "http_status": response.status,
+                "elements_returned": len(
+                    response_data.get("elements", [])
+                ),
+            }
+
+    except Exception as error:
+        results["alternative_overpass_api"] = {
+            "status": "failed",
+            "error": repr(error),
+        }
+
     return {
         "diagnostic": "Safe Yatra DNS and network check",
         "results": results,
