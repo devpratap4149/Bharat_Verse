@@ -707,7 +707,7 @@ def safe_yatra_connection_check():
 
     results = {}
 
-    # Test 1: General HTTPS.
+    # Test 1: General HTTPS connectivity.
     try:
         request = urllib.request.Request(
             "https://example.com",
@@ -754,26 +754,42 @@ def safe_yatra_connection_check():
                     address,
                 )
 
+            # Correctly unpack all four stored fields.
             provider_result["dns"] = [
                 {
-                    "ip": address[1],
-                    "family": "IPv6" if family == socket.AF_INET6 else "IPv4",
+                    "ip": address[0],
+                    "family": (
+                        "IPv6"
+                        if family == socket.AF_INET6
+                        else "IPv4"
+                    ),
                 }
-                for family, address in unique_addresses.values()
+                for family, socktype, protocol, address
+                in unique_addresses.values()
             ]
 
+            # Test TCP port 443 for each resolved IP.
             connection_tests = []
 
             for family, socktype, protocol, address in list(
                 unique_addresses.values()
             )[:4]:
+
                 test = {
                     "ip": address[0],
-                    "family": "IPv6" if family == socket.AF_INET6 else "IPv4",
+                    "family": (
+                        "IPv6"
+                        if family == socket.AF_INET6
+                        else "IPv4"
+                    ),
                 }
 
                 try:
-                    with socket.socket(family, socktype, protocol) as sock:
+                    with socket.socket(
+                        family,
+                        socktype,
+                        protocol,
+                    ) as sock:
                         sock.settimeout(5)
                         sock.connect(address)
 
