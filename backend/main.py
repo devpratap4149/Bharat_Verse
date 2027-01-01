@@ -628,6 +628,69 @@ def health_check():
     }
 
 
+@app.get("/api/safe-yatra/connection-check")
+def safe_yatra_connection_check():
+    """Temporarily diagnose outbound HTTPS connectivity from Render."""
+
+    results = {}
+
+    # Test 1: General HTTPS connectivity.
+    try:
+        request = urllib.request.Request(
+            "https://example.com",
+            headers={"User-Agent": "BharatVerse-Diagnostic/1.0"},
+        )
+
+        with urllib.request.urlopen(request, timeout=10) as response:
+            results["general_https"] = {
+                "status": "success",
+                "http_status": response.status,
+            }
+
+    except Exception as error:
+        results["general_https"] = {
+            "status": "failed",
+            "error": repr(error),
+        }
+
+    # Test 2: Small Overpass API request.
+    try:
+        query = "[out:json][timeout:10];node(1);out;"
+
+        request = urllib.request.Request(
+            OVERPASS_URL,
+            data=urllib.parse.urlencode(
+                {"data": query}
+            ).encode("utf-8"),
+            headers={
+                "User-Agent": "BharatVerse-SafeYatra/1.0",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            method="POST",
+        )
+
+        with urllib.request.urlopen(request, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+            results["overpass"] = {
+                "status": "success",
+                "http_status": response.status,
+                "elements_returned": len(data.get("elements", [])),
+            }
+
+    except Exception as error:
+        results["overpass"] = {
+            "status": "failed",
+            "error": repr(error),
+        }
+
+    return {
+        "diagnostic": "Safe Yatra outbound connectivity",
+        "results": results,
+        "temporary": True,
+    }
+
+
 @app.post("/api/safe-yatra/facilities")
 def get_safe_yatra_facilities(payload: SafeYatraFacilitiesRequest):
     """Return nearby mapped facilities from OpenStreetMap."""
