@@ -1,7 +1,7 @@
+
 import json
 import math
 import os
-import socket
 import threading
 import time
 import urllib.error
@@ -15,26 +15,37 @@ from pydantic import BaseModel, Field
 from adaption import Adaption
 
 
-# Load private backend configuration.
+# ---------------------------------------------------------
+# ENVIRONMENT CONFIGURATION
+# ---------------------------------------------------------
+
 load_dotenv()
 
 API_KEY = os.getenv("ADAPTION_API_KEY")
 MODEL_NAME = os.getenv("ADAPTION_MODEL", "qwen3.5-397b")
 
 
-# Safe Yatra facilities cache.
+# ---------------------------------------------------------
+# SAFE YATRA CONFIGURATION
+# ---------------------------------------------------------
+
 FACILITIES_CACHE_TTL = 900
 FACILITIES_CACHE = {}
 FACILITIES_CACHE_LOCK = threading.Lock()
 
+# Alternative Overpass provider.
+# Full facilities query was successfully tested from Render.
+OVERPASS_URL = (
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+)
 
-# OpenStreetMap Overpass API configuration.
-# Keep the current provider until the alternative provider's
-# full Safe Yatra query has been tested successfully.
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 OVERPASS_TIMEOUT = 25
 OVERPASS_MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 
+
+# ---------------------------------------------------------
+# FASTAPI APPLICATION
+# ---------------------------------------------------------
 
 app = FastAPI(
     title="BharatVerse AI Backend",
@@ -43,7 +54,10 @@ app = FastAPI(
 )
 
 
-# Allow the local React/Vite development server.
+# ---------------------------------------------------------
+# CORS CONFIGURATION
+# ---------------------------------------------------------
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -82,7 +96,7 @@ class SafeYatraFacilitiesRequest(BaseModel):
 
 
 # ---------------------------------------------------------
-# SAFE YATRA DISTANCE AND OVERPASS FUNCTIONS
+# SAFE YATRA DISTANCE CALCULATION
 # ---------------------------------------------------------
 
 def calculate_distance_m(lat1, lon1, lat2, lon2):
@@ -112,6 +126,10 @@ def calculate_distance_m(lat1, lon1, lat2, lon2):
         math.sqrt(1 - value),
     )
 
+
+# ---------------------------------------------------------
+# OVERPASS QUERY
+# ---------------------------------------------------------
 
 def build_overpass_query(latitude, longitude, radius):
     """Build an Overpass query for nearby mapped facilities."""
@@ -147,8 +165,12 @@ out center tags;
 """
 
 
+# ---------------------------------------------------------
+# FETCH OVERPASS DATA
+# ---------------------------------------------------------
+
 def fetch_overpass_data(query):
-    """Fetch JSON from Overpass with a timeout and response-size limit."""
+    """Fetch JSON from Overpass with timeout and response-size limits."""
 
     encoded_data = urllib.parse.urlencode(
         {"data": query}
@@ -164,6 +186,7 @@ def fetch_overpass_data(query):
         method="POST",
     )
 
+    # Default SSL certificate verification remains enabled.
     with urllib.request.urlopen(
         request,
         timeout=OVERPASS_TIMEOUT,
@@ -179,6 +202,10 @@ def fetch_overpass_data(query):
 
     return json.loads(raw_data.decode("utf-8"))
 
+
+# ---------------------------------------------------------
+# FACILITY CLASSIFICATION
+# ---------------------------------------------------------
 
 def classify_facility(tags):
     """Map OpenStreetMap tags to Safe Yatra categories."""
@@ -209,6 +236,10 @@ def classify_facility(tags):
     return None
 
 
+# ---------------------------------------------------------
+# NORMALIZE OPENSTREETMAP FACILITIES
+# ---------------------------------------------------------
+
 def normalize_overpass_elements(
     elements,
     latitude,
@@ -236,6 +267,7 @@ def normalize_overpass_elements(
         if element_type == "node":
             facility_lat = element.get("lat")
             facility_lon = element.get("lon")
+
         else:
             center = element.get("center") or {}
             facility_lat = center.get("lat")
@@ -247,6 +279,7 @@ def normalize_overpass_elements(
         try:
             facility_lat = float(facility_lat)
             facility_lon = float(facility_lon)
+
         except (TypeError, ValueError):
             continue
 
@@ -344,214 +377,6 @@ def health_check():
         "service": "BharatVerse AI Backend",
         "adaption_configured": bool(API_KEY),
         "model": MODEL_NAME,
-    }
-
-
-# ---------------------------------------------------------
-# TEMPORARY SAFE YATRA CONNECTION DIAGNOSTIC
-# ---------------------------------------------------------
-
-@app.get("/api/safe-yatra/connection-check")
-def safe_yatra_connection_check():
-    """
-    Temporarily test general HTTPS, provider connectivity,
-    and the actual Safe Yatra facilities query.
-
-    This diagnostic endpoint should be removed after testing.
-    """
-
-    results = {}
-
-    # Test 1: General HTTPS connectivity.
-    try:
-        request = urllib.request.Request(
-            "https://example.com",
-            headers={
-                "User-Agent": "BharatVerse-Diagnostic/1.0"
-            },
-        )
-
-        with urllib.request.urlopen(
-            request,
-            timeout=10,
-        ) as response:
-            results["general_https"] = {
-                "status": "success",
-                "http_status": response.status,
-            }
-
-    except Exception as error:
-        results["general_https"] = {
-            "status": "failed",
-            "error": repr(error),
-        }
-
-    # Test 2: DNS and TCP connectivity for both providers.
-    providers = {
-        "current_overpass": "overpass-api.de",
-        "alternative_overpass": "maps.mail.ru",
-    }
-
-    for provider_name, hostname in providers.items():
-        provider_result = {
-            "hostname": hostname,
-        }
-
-        try:
-            addresses = socket.getaddrinfo(
-                hostname,
-                443,
-                type=socket.SOCK_STREAM,
-            )
-
-            unique_addresses = {}
-
-            for family, socktype, protocol, _, address in addresses:
-                unique_addresses[
-                    (family, address[0])
-                ] = (
-                    family,
-                    socktype,
-                    protocol,
-                    address,
-                )
-
-            provider_result["dns"] = [
-                {
-                    "ip": address[0],
-                    "family": (
-                        "IPv6"
-                        if family == socket.AF_INET6
-                        else "IPv4"
-                    ),
-                }
-                for family, socktype, protocol, address
-                in unique_addresses.values()
-            ]
-
-            connection_tests = []
-
-            for family, socktype, protocol, address in list(
-                unique_addresses.values()
-            )[:4]:
-
-                test = {
-                    "ip": address[0],
-                    "family": (
-                        "IPv6"
-                        if family == socket.AF_INET6
-                        else "IPv4"
-                    ),
-                }
-
-                try:
-                    with socket.socket(
-                        family,
-                        socktype,
-                        protocol,
-                    ) as sock:
-                        sock.settimeout(5)
-                        sock.connect(address)
-
-                    test["status"] = "success"
-
-                except Exception as error:
-                    test["status"] = "failed"
-                    test["error"] = repr(error)
-
-                connection_tests.append(test)
-
-            provider_result["tcp_443"] = connection_tests
-
-        except Exception as error:
-            provider_result["dns_error"] = repr(error)
-
-        results[provider_name] = provider_result
-
-    # Test 3: Send the actual Safe Yatra facilities query
-    # to the alternative provider.
-    try:
-        alternative_url = (
-            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
-        )
-
-        test_query = build_overpass_query(
-            latitude=25.26971,
-            longitude=83.02455,
-            radius=2000,
-        )
-
-        encoded_data = urllib.parse.urlencode(
-            {"data": test_query}
-        ).encode("utf-8")
-
-        request = urllib.request.Request(
-            alternative_url,
-            data=encoded_data,
-            headers={
-                "User-Agent": "BharatVerse-SafeYatra/1.0",
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            method="POST",
-        )
-
-        with urllib.request.urlopen(
-            request,
-            timeout=45,
-        ) as response:
-
-            raw_data = response.read(
-                OVERPASS_MAX_RESPONSE_BYTES + 1
-            )
-
-            if len(raw_data) > OVERPASS_MAX_RESPONSE_BYTES:
-                raise ValueError(
-                    "Alternative provider response exceeded "
-                    "the allowed size."
-                )
-
-            response_data = json.loads(
-                raw_data.decode("utf-8")
-            )
-
-            elements = response_data.get("elements", [])
-
-            if not isinstance(elements, list):
-                raise ValueError(
-                    "Alternative provider returned an invalid "
-                    "elements list."
-                )
-
-            facilities = normalize_overpass_elements(
-                elements,
-                latitude=25.26971,
-                longitude=83.02455,
-                radius=2000,
-            )
-
-            results["alternative_overpass_api"] = {
-                "status": "success",
-                "http_status": response.status,
-                "osm_elements_returned": len(elements),
-                "facilities_found": len(facilities),
-                "facility_categories": sorted(
-                    {
-                        facility["category"]
-                        for facility in facilities
-                    }
-                ),
-            }
-
-    except Exception as error:
-        results["alternative_overpass_api"] = {
-            "status": "failed",
-            "error": repr(error),
-        }
-
-    return {
-        "diagnostic": "Safe Yatra full facilities API check",
-        "results": results,
-        "temporary": True,
     }
 
 
@@ -767,7 +592,6 @@ Requirements:
         choice = response.choices[0]
         message = choice.message
 
-        # Diagnostic information. Never print the API key.
         print(
             "Adaption model:",
             response.model,
