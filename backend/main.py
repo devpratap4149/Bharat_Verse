@@ -630,7 +630,7 @@ def health_check():
 
 @app.get("/api/safe-yatra/connection-check")
 def safe_yatra_connection_check():
-    """Temporarily diagnose outbound HTTPS connectivity from Render."""
+    """Temporarily diagnose outbound HTTPS and Overpass connectivity."""
 
     results = {}
 
@@ -653,39 +653,47 @@ def safe_yatra_connection_check():
             "error": repr(error),
         }
 
-    # Test 2: Small Overpass API request.
-    try:
-        query = "[out:json][timeout:10];node(1);out;"
+    # Test 2 and 3: Test both Overpass providers.
+    providers = {
+        "current_overpass": OVERPASS_URL,
+        "alternative_overpass": (
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+        ),
+    }
 
-        request = urllib.request.Request(
-            OVERPASS_URL,
-            data=urllib.parse.urlencode(
-                {"data": query}
-            ).encode("utf-8"),
-            headers={
-                "User-Agent": "BharatVerse-SafeYatra/1.0",
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            method="POST",
-        )
+    query = "[out:json][timeout:10];node(1);out;"
 
-        with urllib.request.urlopen(request, timeout=15) as response:
-            data = json.loads(response.read().decode("utf-8"))
+    for provider_name, provider_url in providers.items():
+        try:
+            request = urllib.request.Request(
+                provider_url,
+                data=urllib.parse.urlencode(
+                    {"data": query}
+                ).encode("utf-8"),
+                headers={
+                    "User-Agent": "BharatVerse-SafeYatra/1.0",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                method="POST",
+            )
 
-            results["overpass"] = {
-                "status": "success",
-                "http_status": response.status,
-                "elements_returned": len(data.get("elements", [])),
+            with urllib.request.urlopen(request, timeout=20) as response:
+                data = json.loads(response.read().decode("utf-8"))
+
+                results[provider_name] = {
+                    "status": "success",
+                    "http_status": response.status,
+                    "elements_returned": len(data.get("elements", [])),
+                }
+
+        except Exception as error:
+            results[provider_name] = {
+                "status": "failed",
+                "error": repr(error),
             }
 
-    except Exception as error:
-        results["overpass"] = {
-            "status": "failed",
-            "error": repr(error),
-        }
-
     return {
-        "diagnostic": "Safe Yatra outbound connectivity",
+        "diagnostic": "Safe Yatra provider connectivity",
         "results": results,
         "temporary": True,
     }
