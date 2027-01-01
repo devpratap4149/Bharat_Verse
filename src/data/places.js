@@ -17,8 +17,8 @@ const places = [
 
     related: [2, 3],
 
-    lat: 25.2675,
-    lng: 83.0217,
+    lat: 25.26971,
+    lng: 83.02455,
 
     youtubeVideoId: "tIcqZLN4-sg",
 
@@ -97,7 +97,6 @@ const places = [
       "https://media.tripinvites.com/places/varanasi/ramnagar-fort/ramnagar-fort-varanasi-featured.jpg"
   },
 
-
   {
     id: 2,
     name: "Panchganga Ghat",
@@ -116,8 +115,8 @@ const places = [
 
     related: [1, 3],
 
-    lat: 25.3116,
-    lng: 83.0125,
+    lat: 25.31502,
+    lng: 83.01799,
 
     youtubeVideoId: "z69bMYuA0ZU",
 
@@ -196,7 +195,6 @@ const places = [
       "https://www.indiaeasytrip.com/states-of-india/panchganga-ghat-varanasi-images.jpg"
   },
 
-
   {
     id: 3,
     name: "Man Mandir Observatory",
@@ -215,8 +213,8 @@ const places = [
 
     related: [1, 2],
 
-    lat: 25.3098,
-    lng: 83.0107,
+    lat: 25.30784,
+    lng: 83.01073,
 
     youtubeVideoId: "_jZ5ZMi_uHo",
 
@@ -294,7 +292,6 @@ const places = [
     image:
       "https://c8.alamy.com/comp/A1A5G1/man-mandir-ghat-built-by-rajah-man-singh-in-1600-showing-jai-singhs-A1A5G1.jpg"
   },
-
 
   {
     id: 4,
@@ -394,7 +391,6 @@ const places = [
       "https://tse3.mm.bing.net/th/id/OIP.AY3hJJlJG6JfmyhFMvY11QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
   },
 
-
   {
     id: 5,
     name: "Chota Imambara",
@@ -413,8 +409,8 @@ const places = [
 
     related: [4, 6],
 
-    lat: 26.8714,
-    lng: 80.9158,
+    lat: 26.87373,
+    lng: 80.90439,
 
     youtubeVideoId: "7_tkFXFaNcA",
 
@@ -493,7 +489,6 @@ const places = [
       "https://thrillingtravel.in/wp-content/uploads/2017/12/Chota-Imambara-Lucknow-attractions-1024x683.jpg"
   },
 
-
   {
     id: 6,
     name: "Rumi Darwaza",
@@ -512,8 +507,8 @@ const places = [
 
     related: [4, 5],
 
-    lat: 26.8691,
-    lng: 80.9126,
+    lat: 26.87122,
+    lng: 80.91221,
 
     youtubeVideoId: "AGsLrBTGJ3U",
 
@@ -591,7 +586,6 @@ const places = [
     image:
       "https://www.tourmyindia.com/socialimg/rumi-darwaza-lucknow.jpg"
   },
-
 
   {
     id: 7,
@@ -691,7 +685,6 @@ const places = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Shikharji_01.jpg"
   },
 
-
   {
     id: 8,
     name: "Chausath Yogini Temple",
@@ -710,8 +703,8 @@ const places = [
 
     related: [7, 9],
 
-    lat: 26.3558,
-    lng: 78.0497,
+    lat: 26.43680,
+    lng: 78.23520,
 
     youtubeVideoId: "D5tW5-MI1uc",
 
@@ -790,7 +783,6 @@ const places = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Chausath_Yogini_Temple_of_Mitawali%2C_Morena%2C_Madhya_Pradesh.jpg"
   },
 
-
   {
     id: 9,
     name: "Dholavira",
@@ -809,8 +801,8 @@ const places = [
 
     related: [8, 10],
 
-    lat: 23.8863,
-    lng: 68.6875,
+    lat: 23.88841,
+    lng: 70.21330,
 
     youtubeVideoId: "3T50bZUb0kQ",
 
@@ -889,7 +881,6 @@ const places = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Dholavira.jpg"
   },
 
-
   {
     id: 10,
     name: "Lepakshi",
@@ -908,8 +899,8 @@ const places = [
 
     related: [7, 9],
 
-    lat: 14.1237,
-    lng: 77.6088,
+    lat: 13.80184,
+    lng: 77.60955,
 
     youtubeVideoId: "YA3_zsKDNmg",
 
@@ -990,4 +981,3 @@ const places = [
 ];
 
 export default places;
-

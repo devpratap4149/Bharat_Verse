@@ -1,0 +1,514 @@
+
+/* =========================================
+   SAFE YATRA
+   Existing BharatVerse colour palette
+========================================= */
+
+.safe-yatra-page {
+  min-height: 100vh;
+  padding: 125px 7% 80px;
+  background: #0b0b0b;
+  color: #ffffff;
+}
+
+.safe-yatra-page * {
+  box-sizing: border-box;
+}
+
+.safe-yatra-hero {
+  max-width: 1000px;
+  margin: 0 auto 85px;
+  text-align: center;
+}
+
+.safe-yatra-eyebrow,
+.safe-yatra-kicker {
+  color: #e99a32;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.safe-yatra-hero h1 {
+  margin: 20px 0;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.safe-yatra-hero h1 span {
+  color: #e99a32;
+}
+
+.safe-yatra-intro {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #a9a9a9;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.safe-yatra-search-wrap {
+  max-width: 560px;
+  margin: 42px auto 0;
+  text-align: left;
+}
+
+.safe-yatra-search-wrap label {
+  display: block;
+  margin-bottom: 12px;
+  color: #e99a32;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.safe-yatra-search-wrap input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  outline: none;
+  background: #151515;
+  color: #ffffff;
+  font: inherit;
+  transition: border-color 0.25s ease;
+}
+
+.safe-yatra-search-wrap input::placeholder {
+  color: #a9a9a9;
+}
+
+.safe-yatra-search-wrap input:focus {
+  border-color: #e99a32;
+}
+
+.safe-yatra-destinations {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.safe-yatra-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.safe-yatra-section-heading h2,
+.safe-yatra-tips-section h2 {
+  margin: 10px 0 0;
+  font-size: clamp(27px, 3vw, 38px);
+}
+
+.safe-yatra-count {
+  color: #a9a9a9;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.safe-yatra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.safe-yatra-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #151515;
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.safe-yatra-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(233, 154, 50, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.safe-yatra-card-image {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #151515;
+}
+
+.safe-yatra-card-image::after {
+  position: absolute;
+  inset: 35% 0 0;
+  content: "";
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  pointer-events: none;
+}
+
+.safe-yatra-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.safe-yatra-card:hover .safe-yatra-card-image img {
+  transform: scale(1.05);
+}
+
+.safe-yatra-card-location {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 16px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.safe-yatra-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.safe-yatra-card-content h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.safe-yatra-card-description {
+  min-height: 65px;
+  margin: 12px 0 20px;
+  color: #a9a9a9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.safe-yatra-card-support {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.safe-yatra-support-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+}
+
+.safe-yatra-support-item span {
+  color: #a9a9a9;
+}
+
+.safe-yatra-support-item strong {
+  color: #e99a32;
+  font-weight: 600;
+  text-align: right;
+}
+
+.safe-yatra-card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #e99a32;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.safe-yatra-card-link span {
+  font-size: 20px;
+}
+
+.safe-yatra-empty {
+  padding: 50px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: #151515;
+  text-align: center;
+}
+
+.safe-yatra-empty p {
+  color: #a9a9a9;
+}
+
+.safe-yatra-disclaimer {
+  max-width: 1250px;
+  display: flex;
+  gap: 17px;
+  margin: 65px auto 0;
+  padding: 23px;
+  border: 1px solid rgba(233, 154, 50, 0.25);
+  border-radius: 12px;
+  background: #151515;
+}
+
+.safe-yatra-disclaimer-mark {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e99a32;
+  border-radius: 50%;
+  color: #e99a32;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.safe-yatra-disclaimer h3 {
+  margin: 1px 0 8px;
+  font-size: 15px;
+}
+
+.safe-yatra-disclaimer p {
+  margin: 0;
+  color: #a9a9a9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   DESTINATION DETAIL PAGE
+========================================= */
+
+.safe-yatra-detail-page {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.safe-yatra-back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #e99a32;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.safe-yatra-back-link:hover {
+  text-decoration: underline;
+}
+
+.safe-yatra-detail-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+  margin-bottom: 75px;
+}
+
+.safe-yatra-detail-image {
+  height: 420px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: #151515;
+}
+
+.safe-yatra-detail-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.safe-yatra-detail-heading h1 {
+  margin: 15px 0;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.1;
+}
+
+.safe-yatra-detail-location {
+  color: #e99a32;
+  font-weight: 600;
+}
+
+.safe-yatra-detail-description {
+  margin-top: 25px;
+  color: #a9a9a9;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.safe-yatra-detail-section {
+  max-width: 1250px;
+  margin: 0 auto 65px;
+}
+
+.safe-yatra-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.safe-yatra-info-card {
+  min-height: 145px;
+  padding: 23px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #151515;
+}
+
+.safe-yatra-info-card h3 {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.safe-yatra-facility-status > span {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.safe-yatra-facility-status .is-listed {
+  color: #e99a32;
+}
+
+.safe-yatra-facility-status .is-unavailable {
+  color: #a9a9a9;
+}
+
+.safe-yatra-facility-status p,
+.safe-yatra-small-note {
+  margin: 9px 0 0;
+  color: #a9a9a9;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.safe-yatra-info-value {
+  color: #e99a32;
+  font-size: 14px;
+}
+
+.safe-yatra-tips-section {
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: #151515;
+}
+
+.safe-yatra-tips-list {
+  display: grid;
+  gap: 15px;
+  padding-left: 20px;
+  color: #a9a9a9;
+  line-height: 1.7;
+}
+
+.safe-yatra-tips-list li::marker {
+  color: #e99a32;
+}
+
+.safe-yatra-not-found {
+  max-width: 700px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.safe-yatra-not-found h1 {
+  font-size: 40px;
+}
+
+.safe-yatra-not-found > p:not(.safe-yatra-kicker) {
+  color: #a9a9a9;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .safe-yatra-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .safe-yatra-detail-hero {
+    gap: 30px;
+  }
+
+  .safe-yatra-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .safe-yatra-page {
+    padding: 95px 20px 55px;
+  }
+
+  .safe-yatra-hero {
+    margin-bottom: 60px;
+  }
+
+  .safe-yatra-hero h1 {
+    font-size: 42px;
+  }
+
+  .safe-yatra-intro {
+    font-size: 14px;
+  }
+
+  .safe-yatra-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .safe-yatra-grid,
+  .safe-yatra-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .safe-yatra-card-image {
+    height: 220px;
+  }
+
+  .safe-yatra-detail-hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 55px;
+  }
+
+  .safe-yatra-detail-image {
+    height: 270px;
+  }
+
+  .safe-yatra-detail-heading h1 {
+    font-size: 39px;
+  }
+
+  .safe-yatra-disclaimer {
+    padding: 18px;
+    margin-top: 45px;
+  }
+
+  .safe-yatra-tips-section {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .safe-yatra-card,
+  .safe-yatra-card-image img,
+  .safe-yatra-search-wrap input {
+    transition: none;
+  }
+}
